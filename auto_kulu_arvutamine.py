@@ -1,22 +1,22 @@
 ################### Arvu küsimine, kontrollimine ja koma sisestuse korrektuur ###################
-def kusi_arv(kusimus):
+def ask_number(prompt):
     while True:
         try:
-            sisend = input(kusimus).strip().replace(",", ".")
-            arv = float(sisend)
+            user_input = input(prompt).strip().replace(",", ".")
+            number = float(user_input)
 
-            if arv < 0:
+            if number < 0:
                 print("Arv ei tohi olla negatiivne!")
                 continue
-            return arv
+            return number
         except ValueError:
             print("Palun sisesta arv, näiteks 65 või 6,5 või 6.5!")
 
 ################### Peamenüü ###################
 def main():
-    auto_andmed = False
-    auto_andmed_2 = False
-    auto_kalk = False
+    car_data_entered = False
+    car_data_entered_2 = False
+    costs_calculated = False
     while True:
         print("\nAUTO KULUDE KALKULAATOR")
         print("1. Sisesta esimese auto andmed")
@@ -25,158 +25,158 @@ def main():
         print("4. Näita autode kulusid")
         print("5. Võrdle autosid")
         print("0. Välju")
-        alg = input("Sisesta valik: ").strip()
+        choice = input("Sisesta valik: ").strip()
 
 #################### Auto 1 Andmete sisestamine ###################
-        if alg == "1":
+        if choice == "1":
             print("Sisesta esimese auto andmed: ")
-            auto_nimi = str(input("Auto 1 nimi:"))
+            car_name = str(input("Auto 1 nimi:"))
             while True:
-                energia_liik = str(input("Energia liik (b/d/e):")).strip().lower()
-                if energia_liik == "b": 
-                    energia_liik = "Bensiin"
+                energy_type = str(input("Energia liik (b/d/e):")).strip().lower()
+                if energy_type == "b": 
+                    energy_type = "Bensiin"
                     break 
-                elif energia_liik == "d": 
-                    energia_liik = "Diisel"
+                elif energy_type == "d": 
+                    energy_type = "Diisel"
                     break
-                elif energia_liik == "e": 
-                    energia_liik = "Elekter"
+                elif energy_type == "e": 
+                    energy_type = "Elekter"
                     break
                 else: print("Vale valik :) Sisesta b, d või e")
-            tarbimine = kusi_arv("Energia vajadus 100 km-le:")
-            energia_hind = kusi_arv("Energia hind: €/l või €/kWh: ")
-            liising = kusi_arv("Liising €/kuu: ")
-            kindlustus = kusi_arv("Liikluskindlustus €/kuu: ")
-            kasko = kusi_arv("Kaskokindlustus €/kuu: " )
-            hooldus = kusi_arv("Aasta hooldus €/aasta: ")
-            automaks = kusi_arv("Automaks €/aasta: ")
-            remondifond = kusi_arv("Remondifond €/aasta: ")
-            auto_andmed = True
-            auto_kalk = False
+            consumption = ask_number("Energia vajadus 100 km-le:")
+            energy_price = ask_number("Energia hind: €/l või €/kWh: ")
+            lease = ask_number("Liising €/kuu: ")
+            liability_insurance = ask_number("Liikluskindlustus €/kuu: ")
+            comprehensive_insurance = ask_number("Kaskokindlustus €/kuu: " )
+            maintenance = ask_number("Aasta hooldus €/aasta: ")
+            car_tax = ask_number("Automaks €/aasta: ")
+            repair_fund = ask_number("Remondifond €/aasta: ")
+            car_data_entered = True
+            costs_calculated = False
 ################## Auto 2 andmete sisestamine ################
 
-        elif alg == "2":
+        elif choice == "2":
             print("Sisesta teise auto andmed: ")
-            auto_nimi_2 = str(input("Auto 2 nimi:"))
+            car_name_2 = str(input("Auto 2 nimi:"))
             while True:
-                energia_liik_2 = str(input("Energia liik (b/d/e):")).strip().lower()
-                if energia_liik_2 == "b": 
-                    energia_liik_2 = "Bensiin"
+                energy_type_2 = str(input("Energia liik (b/d/e):")).strip().lower()
+                if energy_type_2 == "b": 
+                    energy_type_2 = "Bensiin"
                     break 
-                elif energia_liik_2 == "d": 
-                    energia_liik_2 = "Diisel"
+                elif energy_type_2 == "d": 
+                    energy_type_2 = "Diisel"
                     break
-                elif energia_liik_2 == "e": 
-                    energia_liik_2 = "Elekter"
+                elif energy_type_2 == "e": 
+                    energy_type_2 = "Elekter"
                     break
                 else: print("Vale valik :) Sisesta b, d või e")
-            tarbimine_2 = kusi_arv("Keskmine energia kulu 100 km-le:")
-            energia_hind_2 = kusi_arv("Energia hind: €/l või €/kWh: ")
-            liising_2 = kusi_arv("Liising €/kuu: ")
-            kindlustus_2 = kusi_arv("Liikluskindlustus €/kuu: ")
-            kasko_2 = kusi_arv("Kaskokindlustus €/kuu: " )
-            hooldus_2 = kusi_arv("Aasta hooldus €/aasta: ")
-            automaks_2 = kusi_arv("Automaks €/aasta: ")
-            remondifond_2 = kusi_arv("Remondifond €/aasta: ")
-            auto_andmed_2 = True
-            auto_kalk = False
+            consumption_2 = ask_number("Keskmine energia kulu 100 km-le:")
+            energy_price_2 = ask_number("Energia hind: €/l või €/kWh: ")
+            lease_2 = ask_number("Liising €/kuu: ")
+            liability_insurance_2 = ask_number("Liikluskindlustus €/kuu: ")
+            comprehensive_insurance_2 = ask_number("Kaskokindlustus €/kuu: " )
+            maintenance_2 = ask_number("Aasta hooldus €/aasta: ")
+            car_tax_2 = ask_number("Automaks €/aasta: ")
+            repair_fund_2 = ask_number("Remondifond €/aasta: ")
+            car_data_entered_2 = True
+            costs_calculated = False
 ################# Menüü 3 läbisõidu sisestus ja kulude arvestus ###############
-        elif alg == "3":
-            if not auto_andmed or not auto_andmed_2:
+        elif choice == "3":
+            if not car_data_entered or not car_data_entered_2:
                 print("Sisesta enne mõlema auto andmed!")
                 continue
-            labisoit = int(input("Auto läbisõit aastas: "))
-            if labisoit <= 0:
+            annual_mileage = int(input("Auto läbisõit aastas: "))
+            if annual_mileage <= 0:
                 print("Läbisõit peab olema suurem kui null!")
                 continue
 ################ Kulude kalkuleerimine ###################
-            energia_kulu = (labisoit/100)*(tarbimine*energia_hind)
-            aasta_kulu = (energia_kulu)+(liising*12)+(kindlustus*12)+(kasko*12)+(hooldus)+(automaks)+(remondifond)
-            kuu_energia_kulu = (energia_kulu/12)
-            kuu_kulu = (aasta_kulu/12)
-            kulu_km = (aasta_kulu/labisoit)
-            energia_kulu_2 = (labisoit/100)*(tarbimine_2*energia_hind_2)
-            aasta_kulu_2 = (energia_kulu_2)+(liising_2*12)+(kindlustus_2*12)+(kasko_2*12)+(hooldus_2)+(automaks_2)+(remondifond_2)
-            kuu_energia_kulu_2 = (energia_kulu_2/12)
-            kuu_kulu_2 = (aasta_kulu_2/12)
-            kulu_km_2 = (aasta_kulu_2/labisoit)
-            auto_kalk =True
+            annual_energy_cost = (annual_mileage/100)*(consumption*energy_price)
+            annual_cost = (annual_energy_cost)+(lease*12)+(liability_insurance*12)+(comprehensive_insurance*12)+(maintenance)+(car_tax)+(repair_fund)
+            monthly_energy_cost = (annual_energy_cost/12)
+            monthly_cost = (annual_cost/12)
+            cost_per_km = (annual_cost/annual_mileage)
+            annual_energy_cost_2 = (annual_mileage/100)*(consumption_2*energy_price_2)
+            annual_cost_2 = (annual_energy_cost_2)+(lease_2*12)+(liability_insurance_2*12)+(comprehensive_insurance_2*12)+(maintenance_2)+(car_tax_2)+(repair_fund_2)
+            monthly_energy_cost_2 = (annual_energy_cost_2/12)
+            monthly_cost_2 = (annual_cost_2/12)
+            cost_per_km_2 = (annual_cost_2/annual_mileage)
+            costs_calculated =True
 
 ################# Menüü 4 Andmed ##########################
-        elif alg == "4":
-            if not auto_andmed or not auto_andmed_2:
+        elif choice == "4":
+            if not car_data_entered or not car_data_entered_2:
                 print("Sisesta enne läbisõit!")
                 continue
             print ("\nAutode kulud: ")
             print ("-" * 74)
-            print (f"{'Nimi: ':<35} {auto_nimi:>18} {auto_nimi_2:>18}")
-            print (f"{'Energia liik':<35} {energia_liik:>18} {energia_liik_2:>18}")
-            print (f"{'Keskmine energia kulu kuus':<35} {kuu_energia_kulu:>18.2f} {kuu_energia_kulu_2:>18.2f}")
-            print (f"{'Liisingu kulu':<35} {liising:>18} {liising_2:>18}")
-            print (f"{'Liikluskindlustus':<35} {kindlustus:>18} {kindlustus_2:>18}")
-            print (f"{'Kaskokindlustus':<35} {kasko:>18} {kasko_2:>18}")
-            print (f"{'Korraline aastahooldus':<35} {hooldus:>18} {hooldus_2:>18}")
-            print (f"{'Automaks aastas':<35} {automaks:>18} {automaks_2:>18}")
-            print (f"{'Remondifond':<35} {remondifond:>18} {remondifond_2:>18}")
+            print (f"{'Nimi: ':<35} {car_name:>18} {car_name_2:>18}")
+            print (f"{'Energia liik':<35} {energy_type:>18} {energy_type_2:>18}")
+            print (f"{'Keskmine energia kulu kuus':<35} {monthly_energy_cost:>18.2f} {monthly_energy_cost_2:>18.2f}")
+            print (f"{'Liisingu kulu':<35} {lease:>18} {lease_2:>18}")
+            print (f"{'Liikluskindlustus':<35} {liability_insurance:>18} {liability_insurance_2:>18}")
+            print (f"{'Kaskokindlustus':<35} {comprehensive_insurance:>18} {comprehensive_insurance_2:>18}")
+            print (f"{'Korraline aastahooldus':<35} {maintenance:>18} {maintenance_2:>18}")
+            print (f"{'Automaks aastas':<35} {car_tax:>18} {car_tax_2:>18}")
+            print (f"{'Remondifond':<35} {repair_fund:>18} {repair_fund_2:>18}")
             print ("-" * 74)
-            print (f"{' Kogu kulu aastas':<35} {aasta_kulu:>18.2f} {aasta_kulu_2:>18.2f}" )
-            print (f"{' Keskmine kuu kulu':<35} {kuu_kulu:>18.2f} {kuu_kulu_2:>18.2f}")
-            print (f"{' Keskmine kilomeeteri kulu':<35} {kulu_km:>18.2f} {kulu_km_2:>18.2f}")
+            print (f"{' Kogu kulu aastas':<35} {annual_cost:>18.2f} {annual_cost_2:>18.2f}" )
+            print (f"{' Keskmine kuu kulu':<35} {monthly_cost:>18.2f} {monthly_cost_2:>18.2f}")
+            print (f"{' Keskmine kilomeeteri kulu':<35} {cost_per_km:>18.2f} {cost_per_km_2:>18.2f}")
 
 #################### Menüü 5 võrdlus ########################
-        elif alg == "5":
-            if not auto_kalk:
+        elif choice == "5":
+            if not costs_calculated:
                 print("Sisesta enne läbisõit!")
                 continue
-            vordsed = ("Võrdsed")
+            equal = ("Võrdsed")
             print ("\nAutode võrdlus: ")
             print ("-" * 87)
-            print (f"{'Nimi':<35} {auto_nimi:>18} {auto_nimi_2:>18} {'Soodsam on':>12}")
-            print (f"{'Energia liik':<35} {energia_liik:>18} {energia_liik_2:>18}")
-            if (kuu_energia_kulu) > (kuu_energia_kulu_2) : soodsam = (auto_nimi_2)
-            elif (kuu_energia_kulu) < (kuu_energia_kulu_2) : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Keskmine energia kulu kuus':<35} {kuu_energia_kulu:>18.2f} {kuu_energia_kulu_2:>18.2f} {soodsam:>12}")
-            if liising > liising_2 : soodsam = (auto_nimi_2)
-            elif liising < liising_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Liisingu kulu':<35} {liising:>18} {liising_2:>18} {soodsam:>12}")
-            if kindlustus > kindlustus_2 : soodsam = (auto_nimi_2)
-            elif kindlustus < kindlustus_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Liikluskindlustus':<35} {kindlustus:>18} {kindlustus_2:>18} {soodsam:>12}")
-            if kasko > kasko_2 : soodsam = (auto_nimi_2)
-            elif kasko < kasko_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Kaskokindlustus':<35} {kasko:>18} {kasko_2:>18} {soodsam:>12}")
-            if hooldus > hooldus_2 : soodsam = (auto_nimi_2)
-            elif hooldus < hooldus_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Korraline aastahooldus':<35} {hooldus:>18} {hooldus_2:>18} {soodsam:>12}")
-            if automaks > automaks_2 : soodsam = (auto_nimi_2)
-            elif automaks < automaks_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Automaks aastas':<35} {automaks:>18} {automaks_2:>18} {soodsam:>12}")
-            if remondifond > remondifond_2 : soodsam = (auto_nimi_2)
-            elif remondifond < remondifond_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Remondifond':<35} {remondifond:>18} {remondifond_2:>18} {soodsam:>12}")
+            print (f"{'Nimi':<35} {car_name:>18} {car_name_2:>18} {'Soodsam on':>12}")
+            print (f"{'Energia liik':<35} {energy_type:>18} {energy_type_2:>18}")
+            if (monthly_energy_cost) > (monthly_energy_cost_2) : cheaper = (car_name_2)
+            elif (monthly_energy_cost) < (monthly_energy_cost_2) : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Keskmine energia kulu kuus':<35} {monthly_energy_cost:>18.2f} {monthly_energy_cost_2:>18.2f} {cheaper:>12}")
+            if lease > lease_2 : cheaper = (car_name_2)
+            elif lease < lease_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Liisingu kulu':<35} {lease:>18} {lease_2:>18} {cheaper:>12}")
+            if liability_insurance > liability_insurance_2 : cheaper = (car_name_2)
+            elif liability_insurance < liability_insurance_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Liikluskindlustus':<35} {liability_insurance:>18} {liability_insurance_2:>18} {cheaper:>12}")
+            if comprehensive_insurance > comprehensive_insurance_2 : cheaper = (car_name_2)
+            elif comprehensive_insurance < comprehensive_insurance_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Kaskokindlustus':<35} {comprehensive_insurance:>18} {comprehensive_insurance_2:>18} {cheaper:>12}")
+            if maintenance > maintenance_2 : cheaper = (car_name_2)
+            elif maintenance < maintenance_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Korraline aastahooldus':<35} {maintenance:>18} {maintenance_2:>18} {cheaper:>12}")
+            if car_tax > car_tax_2 : cheaper = (car_name_2)
+            elif car_tax < car_tax_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Automaks aastas':<35} {car_tax:>18} {car_tax_2:>18} {cheaper:>12}")
+            if repair_fund > repair_fund_2 : cheaper = (car_name_2)
+            elif repair_fund < repair_fund_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Remondifond':<35} {repair_fund:>18} {repair_fund_2:>18} {cheaper:>12}")
             print ("-" * 87)
-            if aasta_kulu > aasta_kulu_2 : soodsam = (auto_nimi_2)
-            elif aasta_kulu < aasta_kulu_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Kogu kulu aastas':<35} {aasta_kulu:>18.2f} {aasta_kulu_2:>18.2f} {soodsam:>12}" )
-            if kuu_kulu > kuu_kulu_2 : soodsam = (auto_nimi_2)
-            elif kuu_kulu < kuu_kulu_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Keskmine kuu kulu':<35} {kuu_kulu:>18.2f} {kuu_kulu_2:>18.2f} {soodsam:>12}")
-            if kulu_km > kulu_km_2 : soodsam = (auto_nimi_2)
-            elif kulu_km < kulu_km_2 : soodsam = (auto_nimi)
-            else: soodsam = vordsed
-            print (f"{'Keskmine kilomeeteri kulu':<35} {kulu_km:>18.2f} {kulu_km_2:>18.2f} {soodsam:>12}")
+            if annual_cost > annual_cost_2 : cheaper = (car_name_2)
+            elif annual_cost < annual_cost_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Kogu kulu aastas':<35} {annual_cost:>18.2f} {annual_cost_2:>18.2f} {cheaper:>12}" )
+            if monthly_cost > monthly_cost_2 : cheaper = (car_name_2)
+            elif monthly_cost < monthly_cost_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Keskmine kuu kulu':<35} {monthly_cost:>18.2f} {monthly_cost_2:>18.2f} {cheaper:>12}")
+            if cost_per_km > cost_per_km_2 : cheaper = (car_name_2)
+            elif cost_per_km < cost_per_km_2 : cheaper = (car_name)
+            else: cheaper = equal
+            print (f"{'Keskmine kilomeeteri kulu':<35} {cost_per_km:>18.2f} {cost_per_km_2:>18.2f} {cheaper:>12}")
      
 ################### Programmi lõpetamine  ###############
-        elif alg == "0":
+        elif choice == "0":
             print ("Programm lõpetatud.")
             break
         else:
