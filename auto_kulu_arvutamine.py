@@ -2,6 +2,7 @@ import os
 import sys
 
 from car_costs import Car, EnergyType, calculate_costs, cheaper_of
+from demo_data import DEMO_ANNUAL_MILEAGE, DEMO_CAR_1, DEMO_CAR_2
 
 APP_TITLE = "AUTO KULUDE KALKULAATOR"
 NOT_ENTERED = "sisestamata"
@@ -172,6 +173,7 @@ def draw_main_menu(cars, annual_mileage, message):
         ("3", "Määra aasta läbisõit", mileage_status),
         ("4", "Näita autode kulusid", ""),
         ("5", "Võrdle autosid", ""),
+        ("6", "Demo: elektriauto vs bensiin",""),
         ("0", "Välju", ""),
     ]
     draw_header()
@@ -207,10 +209,12 @@ def run():
                 message = "Sisesta enne läbisõit!"
             else:
                 show_costs(cars[0], cars[1], annual_mileage, compare=(choice == "5"))
+        elif choice == "6":
+                show_costs(DEMO_CAR_1, DEMO_CAR_2, DEMO_ANNUAL_MILEAGE, compare=True)
         elif choice == "0":
             return
         else:
-            message = "Vigane valik! Sisesta number 0–5."
+            message = "Vigane valik! Sisesta number 0–6."
 
 
 def main():
